@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - CHEF IVANA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="reservation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>CHEF IVANA</h1>
+                        <p class="tagline">Saveurs Authentiques du Cameroun</p>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="commande.html">Commander</a></li>
+                    <li><a href="reservation.html" class="active">Réserver</a></li>
+                    <li><a href="suivi.html">Suivi</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="reservation-section">
+        <div class="container">
+            <h1 class="page-title">Réserver une table</h1>
+            <p class="page-subtitle">Profitez d'une expérience culinaire unique dans notre restaurant</p>
+
+            <div class="reservation-layout">
+                <div class="reservation-form-container">
+                    <div class="form-card">
+                        <h2><i class="fas fa-calendar-check"></i> Détails de la réservation</h2>
+                        
+                        <form id="reservationForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nom complet *</label>
+                                    <input type="text" name="fullName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Téléphone *</label>
+                                    <input type="tel" name="phone" required placeholder="+237 6XX XX XX XX">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="email" placeholder="votre@email.com">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Date *</label>
+                                    <input type="date" name="date" required id="reservationDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Heure *</label>
+                                    <select name="time" required id="reservationTime">
+                                        <option value="">Sélectionner l'heure</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nombre de personnes *</label>
+                                    <select name="guests" required>
+                                        <option value="">Sélectionner</option>
+                                        <option value="1">1 personne</option>
+                                        <option value="2">2 personnes</option>
+                                        <option value="3">3 personnes</option>
+                                        <option value="4">4 personnes</option>
+                                        <option value="5">5 personnes</option>
+                                        <option value="6">6 personnes</option>
+                                        <option value="7-8">7-8 personnes</option>
+                                        <option value="9+">9+ personnes (groupe)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Occasion spéciale</label>
+                                    <select name="occasion">
+                                        <option value="">Aucune</option>
+                                        <option value="anniversaire">Anniversaire</option>
+                                        <option value="fiancailles">Fiançailles</option>
+                                        <option value="professionnel">Repas professionnel</option>
+                                        <option value="autre">Autre</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Demandes spéciales</label>
+                                <textarea name="specialRequests" rows="4" placeholder="Allergie alimentaire, régime spécial, décoration..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-submit-reservation">
+                                <i class="fas fa-check-circle"></i> Confirmer la réservation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="reservation-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-clock"></i> Horaires d'ouverture</h3>
+                        <div class="hours-list">
+                            <div class="hours-item">
+                                <span>Lundi - Vendredi</span>
+                                <span>11h00 - 22h00</span>
+                            </div>
+                            <div class="hours-item">
+                                <span>Samedi</span>
+                                <span>11h00 - 23h00</span>
+                            </div>
+                            <div class="hours-item">
+                                <span>Dimanche</span>
+                                <span>12h00 - 20h00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><i class="fas fa-info-circle"></i> Informations importantes</h3>
+                        <ul class="info-list">
+                            <li><i class="fas fa-check"></i> Réservation confirmée par SMS</li>
+                            <li><i class="fas fa-check"></i> Arrivée 10 minutes avant</li>
+                            <li><i class="fas fa-check"></i> Annulation gratuite 24h avant</li>
+                            <li><i class="fas fa-check"></i> Groupes de 9+ : nous contacter</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card contact-card">
+                        <h3><i class="fas fa-phone"></i> Nous contacter</h3>
+                        <p><strong>Téléphone:</strong> +237 6XX XX XX XX</p>
+                        <p><strong>Email:</strong> contact@chefivana.cm</p>
+                        <p><strong>Adresse:</strong> 123 Avenue de la Réunification, Douala</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Réservation confirmée !</h2>
+            <div class="reservation-details" id="reservationDetails"></div>
+            <p class="confirmation-message">
+                Vous recevrez un SMS de confirmation dans quelques instants.
+            </p>
+            <div class="success-actions">
+                <a href="index.html" class="btn-primary">Retour à l'accueil</a>
+                <button onclick="closeModal()" class="btn-secondary">Nouvelle réservation</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="reservation.js"></script>
+</body>
+</html>

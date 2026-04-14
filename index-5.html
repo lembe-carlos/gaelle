@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="i18n-title" content="Restaurant Camerounais">
+    <title>CHEF IVANA - Restaurant Camerounais Authentique</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>CHEF IVANA</h1>
+                        <p class="tagline" data-i18n="tagline">Saveurs Authentiques du Cameroun</p>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#accueil" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="#menu" data-i18n="nav.menu">Notre Menu</a></li>
+                    <li><a href="#a-propos" data-i18n="nav.apropos">À Propos</a></li>
+                    <li><a href="#galerie" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="commande.html" data-i18n="nav.commander">Commander</a></li>
+                    <li><a href="reservation.html" data-i18n="nav.reservation">Réserver</a></li>
+                </ul>
+                <!-- Bouton FR/EN inséré automatiquement par traductions.js -->
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="accueil" class="hero">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h2 data-i18n="hero.titre">Bienvenue chez CHEF IVANA</h2>
+                <p data-i18n="hero.soustitre">Découvrez les saveurs authentiques de la cuisine camerounaise</p>
+                <a href="#menu" class="btn-primary" data-i18n="hero.btn">Voir le Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="menu.titre">Notre Menu</h2>
+            <p class="section-subtitle" data-i18n="menu.soustitre">Des plats traditionnels préparés avec amour</p>
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="tous" data-i18n="menu.tous">Tous</button>
+                <button class="category-btn" data-category="plats" data-i18n="menu.plats">Plats Principaux</button>
+                <button class="category-btn" data-category="accompagnements" data-i18n="menu.accompagnements">Accompagnements</button>
+                <button class="category-btn" data-category="boissons" data-i18n="menu.boissons">Boissons</button>
+            </div>
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <section id="a-propos" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 data-i18n="apropos.titre">À Propos de CHEF IVANA</h2>
+                    <p data-i18n="apropos.p1">Passionnée par la cuisine camerounaise depuis mon enfance, j'ai créé CHEF IVANA pour partager les saveurs authentiques de mon pays avec vous.</p>
+                    <p data-i18n="apropos.p2">Chaque plat est préparé avec des ingrédients frais et traditionnels, dans le respect des recettes ancestrales transmises de génération en génération.</p>
+                    <p data-i18n="apropos.p3">Notre mission est de vous faire voyager au Cameroun à travers une expérience culinaire inoubliable.</p>
+                </div>
+                <div class="about-image">
+                    <div class="chef-placeholder">
+                        <i class="fas fa-utensils"></i>
+                        <p>Chef Ivana</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galerie" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="galerie.titre">Galerie</h2>
+            <p class="section-subtitle" data-i18n="galerie.soustitre">Nos délicieux plats en images</p>
+            <div class="gallery-grid">
+                <div class="gallery-item"><div class="gallery-placeholder"><i class="fas fa-image"></i><p>Ndolé</p></div></div>
+                <div class="gallery-item"><div class="gallery-placeholder"><i class="fas fa-image"></i><p>Poulet DG</p></div></div>
+                <div class="gallery-item"><div class="gallery-placeholder"><i class="fas fa-image"></i><p>Koki</p></div></div>
+                <div class="gallery-item"><div class="gallery-placeholder"><i class="fas fa-image"></i><p>Eru</p></div></div>
+                <div class="gallery-item"><div class="gallery-placeholder"><i class="fas fa-image"></i><p>Poisson Braisé</p></div></div>
+                <div class="gallery-item"><div class="gallery-placeholder"><i class="fas fa-image"></i><p>Plantains</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contact.titre">Contactez-nous</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3 data-i18n="contact.adresse">Adresse</h3>
+                            <p>123 Avenue de la Réunification<br>Douala, Cameroun</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3 data-i18n="contact.telephone">Téléphone</h3>
+                            <p>+237 6XX XX XX XX</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3 data-i18n="contact.email">Email</h3>
+                            <p>contact@chefivana.cm</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3 data-i18n="contact.horaires">Horaires</h3>
+                            <p data-i18n="contact.horaires.semaine">Lun - Sam: 11h - 22h</p>
+                            <p data-i18n="contact.horaires.dim">Dim: 12h - 20h</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="nom" name="nom" data-i18n-placeholder="contact.nom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" data-i18n-placeholder="contact.email.label" placeholder="Votre email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="telephone" name="telephone" data-i18n-placeholder="contact.tel.label" placeholder="Votre téléphone">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="5" data-i18n-placeholder="contact.message" placeholder="Votre message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" data-i18n="contact.envoyer">Envoyer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CHEF IVANA</h3>
+                    <p data-i18n="footer.description">Votre destination pour une cuisine camerounaise authentique et savoureuse.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footer.liens">Liens Rapides</h3>
+                    <ul>
+                        <li><a href="#accueil" data-i18n="nav.accueil">Accueil</a></li>
+                        <li><a href="#menu" data-i18n="nav.menu">Notre Menu</a></li>
+                        <li><a href="#a-propos" data-i18n="nav.apropos">À Propos</a></li>
+                        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footer.suivez">Suivez-nous</h3>
+                    <div class="social-links">
+                        <a href="https://facebook.com/chefivana" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/chefivana" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/chefivana" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://wa.me/237XXXXXXXXX" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://tiktok.com/@chefivana" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.droits">&copy; 2024 CHEF IVANA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="traductions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

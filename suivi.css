@@ -1,0 +1,11 @@
+.tracking-section { background-color: var(--light); min-height: 100vh; padding: 6rem 0 3rem; }
+.tracking-search { display: flex; gap: 1rem; max-width: 600px; margin: 2rem auto; }
+.tracking-search input { flex: 1; padding: 1rem; border: 2px solid var(--primary-color); border-radius: 10px; font-size: 1rem; }
+.tracking-result { background: var(--white); padding: 2rem; border-radius: 15px; margin-top: 2rem; box-shadow: 0 5px 20px var(--shadow); }
+.order-status { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+.status-step { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.step-icon { width: 50px; height: 50px; border-radius: 50%; background: var(--light); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #999; }
+.status-step.active .step-icon { background: var(--primary-color); color: var(--dark); }
+.status-step.completed .step-icon { background: var(--secondary-color); color: var(--white); }
+.status-line { flex: 1; height: 2px; background: var(--light); margin: 0 1rem; }
+.order-details { border-top: 2px solid var(--light); padding-top: 2rem; }

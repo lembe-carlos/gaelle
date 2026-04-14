@@ -1,0 +1,408 @@
+<?php
+/**
+ * API Backend pour CHEF IVANA
+ * Exemple d'API REST en PHP pour gérer les fonctionnalités du site
+ */
+
+// Configuration CORS
+header('Access-Control-Allow-Origin: *');
+header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization');
+
+// Gestion de la requête OPTIONS pour CORS
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit();
+}
+
+// Configuration de la base de données
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'chef_ivana');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+
+// Connexion à la base de données
+function getDB() {
+    try {
+        $pdo = new PDO(
+            "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4",
+            DB_USER,
+            DB_PASS,
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+            ]
+        );
+        return $pdo;
+    } catch(PDOException $e) {
+        http_response_code(500);
+        echo json_encode(['erreur' => 'Erreur de connexion à la base de données']);
+        exit();
+    }
+}
+
+// Fonction pour envoyer une réponse JSON
+function sendResponse($data, $code = 200) {
+    http_response_code($code);
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    exit();
+}
+
+// Routeur simple
+$requestUri = $_SERVER['REQUEST_URI'];
+$requestMethod = $_SERVER['REQUEST_METHOD'];
+
+// Retirer les paramètres GET de l'URI
+$requestUri = strtok($requestUri, '?');
+
+// Routes API
+
+// ==================== PLATS ====================
+
+// GET /api/plats - Récupérer tous les plats
+if ($requestMethod === 'GET' && preg_match('/\/api\/plats$/', $requestUri)) {
+    $db = getDB();
+    
+    $categorie = $_GET['categorie'] ?? null;
+    $disponible = $_GET['disponible'] ?? null;
+    
+    $sql = "SELECT p.*, c.nom as categorie_nom 
+            FROM plats p 
+            JOIN categories c ON p.categorie_id = c.id 
+            WHERE 1=1";
+    
+    $params = [];
+    
+    if ($categorie) {
+        $sql .= " AND c.nom = :categorie";
+        $params[':categorie'] = $categorie;
+    }
+    
+    if ($disponible !== null) {
+        $sql .= " AND p.disponible = :disponible";
+        $params[':disponible'] = $disponible;
+    }
+    
+    $sql .= " ORDER BY c.ordre_affichage, p.nom";
+    
+    $stmt = $db->prepare($sql);
+    $stmt->execute($params);
+    $plats = $stmt->fetchAll();
+    
+    sendResponse(['plats' => $plats]);
+}
+
+// GET /api/plats/{id} - Récupérer un plat spécifique
+if ($requestMethod === 'GET' && preg_match('/\/api\/plats\/(\d+)$/', $requestUri, $matches)) {
+    $db = getDB();
+    $id = $matches[1];
+    
+    $stmt = $db->prepare("
+        SELECT p.*, c.nom as categorie_nom 
+        FROM plats p 
+        JOIN categories c ON p.categorie_id = c.id 
+        WHERE p.id = :id
+    ");
+    $stmt->execute([':id' => $id]);
+    $plat = $stmt->fetch();
+    
+    if ($plat) {
+        sendResponse(['plat' => $plat]);
+    } else {
+        sendResponse(['erreur' => 'Plat non trouvé'], 404);
+    }
+}
+
+// POST /api/plats - Créer un nouveau plat (admin)
+if ($requestMethod === 'POST' && preg_match('/\/api\/plats$/', $requestUri)) {
+    $db = getDB();
+    $data = json_decode(file_get_contents('php://input'), true);
+    
+    // Validation basique
+    if (!isset($data['nom']) || !isset($data['categorie_id']) || !isset($data['prix'])) {
+        sendResponse(['erreur' => 'Données manquantes'], 400);
+    }
+    
+    $stmt = $db->prepare("
+        INSERT INTO plats (nom, categorie_id, description, prix, image_url, ingredients, 
+                          vegetarien, epice_niveau, disponible, populaire)
+        VALUES (:nom, :categorie_id, :description, :prix, :image_url, :ingredients,
+                :vegetarien, :epice_niveau, :disponible, :populaire)
+    ");
+    
+    $stmt->execute([
+        ':nom' => $data['nom'],
+        ':categorie_id' => $data['categorie_id'],
+        ':description' => $data['description'] ?? null,
+        ':prix' => $data['prix'],
+        ':image_url' => $data['image_url'] ?? null,
+        ':ingredients' => $data['ingredients'] ?? null,
+        ':vegetarien' => $data['vegetarien'] ?? false,
+        ':epice_niveau' => $data['epice_niveau'] ?? 'moyen',
+        ':disponible' => $data['disponible'] ?? true,
+        ':populaire' => $data['populaire'] ?? false
+    ]);
+    
+    sendResponse([
+        'message' => 'Plat créé avec succès',
+        'id' => $db->lastInsertId()
+    ], 201);
+}
+
+// ==================== COMMANDES ====================
+
+// POST /api/commandes - Créer une nouvelle commande
+if ($requestMethod === 'POST' && preg_match('/\/api\/commandes$/', $requestUri)) {
+    $db = getDB();
+    $data = json_decode(file_get_contents('php://input'), true);
+    
+    // Validation
+    if (!isset($data['client_id']) || !isset($data['plats']) || empty($data['plats'])) {
+        sendResponse(['erreur' => 'Données invalides'], 400);
+    }
+    
+    try {
+        $db->beginTransaction();
+        
+        // Générer un numéro de commande unique
+        $numeroCommande = 'CMD-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -6));
+        
+        // Calculer le montant total
+        $montantTotal = 0;
+        foreach ($data['plats'] as $item) {
+            $montantTotal += $item['prix_unitaire'] * $item['quantite'];
+        }
+        
+        // Insérer la commande
+        $stmt = $db->prepare("
+            INSERT INTO commandes (client_id, numero_commande, montant_total, type_commande,
+                                 adresse_livraison, instructions_speciales, mode_paiement)
+            VALUES (:client_id, :numero_commande, :montant_total, :type_commande,
+                    :adresse_livraison, :instructions_speciales, :mode_paiement)
+        ");
+        
+        $stmt->execute([
+            ':client_id' => $data['client_id'],
+            ':numero_commande' => $numeroCommande,
+            ':montant_total' => $montantTotal,
+            ':type_commande' => $data['type_commande'] ?? 'emporter',
+            ':adresse_livraison' => $data['adresse_livraison'] ?? null,
+            ':instructions_speciales' => $data['instructions_speciales'] ?? null,
+            ':mode_paiement' => $data['mode_paiement'] ?? 'especes'
+        ]);
+        
+        $commandeId = $db->lastInsertId();
+        
+        // Insérer les détails de la commande
+        $stmtDetails = $db->prepare("
+            INSERT INTO details_commande (commande_id, plat_id, quantite, prix_unitaire, prix_total, notes)
+            VALUES (:commande_id, :plat_id, :quantite, :prix_unitaire, :prix_total, :notes)
+        ");
+        
+        foreach ($data['plats'] as $item) {
+            $prixTotal = $item['prix_unitaire'] * $item['quantite'];
+            $stmtDetails->execute([
+                ':commande_id' => $commandeId,
+                ':plat_id' => $item['plat_id'],
+                ':quantite' => $item['quantite'],
+                ':prix_unitaire' => $item['prix_unitaire'],
+                ':prix_total' => $prixTotal,
+                ':notes' => $item['notes'] ?? null
+            ]);
+        }
+        
+        $db->commit();
+        
+        sendResponse([
+            'message' => 'Commande créée avec succès',
+            'commande_id' => $commandeId,
+            'numero_commande' => $numeroCommande,
+            'montant_total' => $montantTotal
+        ], 201);
+        
+    } catch (Exception $e) {
+        $db->rollBack();
+        sendResponse(['erreur' => 'Erreur lors de la création de la commande'], 500);
+    }
+}
+
+// GET /api/commandes/{id} - Récupérer une commande
+if ($requestMethod === 'GET' && preg_match('/\/api\/commandes\/(\d+)$/', $requestUri, $matches)) {
+    $db = getDB();
+    $id = $matches[1];
+    
+    // Récupérer la commande
+    $stmt = $db->prepare("
+        SELECT c.*, 
+               CONCAT(cl.prenom, ' ', cl.nom) as nom_client,
+               cl.email, cl.telephone
+        FROM commandes c
+        JOIN clients cl ON c.client_id = cl.id
+        WHERE c.id = :id
+    ");
+    $stmt->execute([':id' => $id]);
+    $commande = $stmt->fetch();
+    
+    if (!$commande) {
+        sendResponse(['erreur' => 'Commande non trouvée'], 404);
+    }
+    
+    // Récupérer les détails
+    $stmtDetails = $db->prepare("
+        SELECT dc.*, p.nom as plat_nom
+        FROM details_commande dc
+        JOIN plats p ON dc.plat_id = p.id
+        WHERE dc.commande_id = :commande_id
+    ");
+    $stmtDetails->execute([':commande_id' => $id]);
+    $commande['details'] = $stmtDetails->fetchAll();
+    
+    sendResponse(['commande' => $commande]);
+}
+
+// ==================== CONTACT ====================
+
+// POST /api/contact - Envoyer un message de contact
+if ($requestMethod === 'POST' && preg_match('/\/api\/contact$/', $requestUri)) {
+    $db = getDB();
+    $data = json_decode(file_get_contents('php://input'), true);
+    
+    // Validation
+    if (!isset($data['nom']) || !isset($data['email']) || !isset($data['message'])) {
+        sendResponse(['erreur' => 'Données manquantes'], 400);
+    }
+    
+    // Validation de l'email
+    if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+        sendResponse(['erreur' => 'Email invalide'], 400);
+    }
+    
+    $stmt = $db->prepare("
+        INSERT INTO messages_contact (nom, email, telephone, sujet, message)
+        VALUES (:nom, :email, :telephone, :sujet, :message)
+    ");
+    
+    $stmt->execute([
+        ':nom' => $data['nom'],
+        ':email' => $data['email'],
+        ':telephone' => $data['telephone'] ?? null,
+        ':sujet' => $data['sujet'] ?? 'Contact général',
+        ':message' => $data['message']
+    ]);
+    
+    // Ici vous pouvez ajouter l'envoi d'un email de notification
+    
+    sendResponse([
+        'message' => 'Message envoyé avec succès',
+        'id' => $db->lastInsertId()
+    ], 201);
+}
+
+// ==================== NEWSLETTER ====================
+
+// POST /api/newsletter - S'abonner à la newsletter
+if ($requestMethod === 'POST' && preg_match('/\/api\/newsletter$/', $requestUri)) {
+    $db = getDB();
+    $data = json_decode(file_get_contents('php://input'), true);
+    
+    if (!isset($data['email']) || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+        sendResponse(['erreur' => 'Email invalide'], 400);
+    }
+    
+    try {
+        $stmt = $db->prepare("
+            INSERT INTO newsletter_abonnes (email, nom)
+            VALUES (:email, :nom)
+        ");
+        
+        $stmt->execute([
+            ':email' => $data['email'],
+            ':nom' => $data['nom'] ?? null
+        ]);
+        
+        sendResponse([
+            'message' => 'Inscription réussie à la newsletter',
+            'id' => $db->lastInsertId()
+        ], 201);
+        
+    } catch (PDOException $e) {
+        // Erreur de duplication (email déjà inscrit)
+        if ($e->getCode() == 23000) {
+            sendResponse(['erreur' => 'Cet email est déjà inscrit'], 409);
+        }
+        sendResponse(['erreur' => 'Erreur lors de l\'inscription'], 500);
+    }
+}
+
+// ==================== RÉSERVATIONS ====================
+
+// POST /api/reservations - Créer une réservation
+if ($requestMethod === 'POST' && preg_match('/\/api\/reservations$/', $requestUri)) {
+    $db = getDB();
+    $data = json_decode(file_get_contents('php://input'), true);
+    
+    if (!isset($data['client_id']) || !isset($data['date_reservation']) || !isset($data['nombre_personnes'])) {
+        sendResponse(['erreur' => 'Données manquantes'], 400);
+    }
+    
+    $numeroReservation = 'RES-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -6));
+    
+    $stmt = $db->prepare("
+        INSERT INTO reservations (client_id, numero_reservation, date_reservation, 
+                                nombre_personnes, notes)
+        VALUES (:client_id, :numero_reservation, :date_reservation, 
+                :nombre_personnes, :notes)
+    ");
+    
+    $stmt->execute([
+        ':client_id' => $data['client_id'],
+        ':numero_reservation' => $numeroReservation,
+        ':date_reservation' => $data['date_reservation'],
+        ':nombre_personnes' => $data['nombre_personnes'],
+        ':notes' => $data['notes'] ?? null
+    ]);
+    
+    sendResponse([
+        'message' => 'Réservation créée avec succès',
+        'numero_reservation' => $numeroReservation,
+        'id' => $db->lastInsertId()
+    ], 201);
+}
+
+// ==================== AVIS ====================
+
+// POST /api/avis - Ajouter un avis
+if ($requestMethod === 'POST' && preg_match('/\/api\/avis$/', $requestUri)) {
+    $db = getDB();
+    $data = json_decode(file_get_contents('php://input'), true);
+    
+    if (!isset($data['client_id']) || !isset($data['note']) || !isset($data['commentaire'])) {
+        sendResponse(['erreur' => 'Données manquantes'], 400);
+    }
+    
+    if ($data['note'] < 1 || $data['note'] > 5) {
+        sendResponse(['erreur' => 'La note doit être entre 1 et 5'], 400);
+    }
+    
+    $stmt = $db->prepare("
+        INSERT INTO avis (client_id, plat_id, note, commentaire)
+        VALUES (:client_id, :plat_id, :note, :commentaire)
+    ");
+    
+    $stmt->execute([
+        ':client_id' => $data['client_id'],
+        ':plat_id' => $data['plat_id'] ?? null,
+        ':note' => $data['note'],
+        ':commentaire' => $data['commentaire']
+    ]);
+    
+    sendResponse([
+        'message' => 'Avis ajouté avec succès',
+        'id' => $db->lastInsertId()
+    ], 201);
+}
+
+// Route non trouvée
+sendResponse(['erreur' => 'Route non trouvée'], 404);
+?>

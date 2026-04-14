@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEF IVANA - Commander</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="commande.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>CHEF IVANA</h1>
+                        <p class="tagline" data-i18n="tagline">Saveurs Authentiques du Cameroun</p>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="index.html#menu" data-i18n="nav.menu">Notre Menu</a></li>
+                    <li><a href="commande.html" class="active" data-i18n="nav.commander">Commander</a></li>
+                    <li><a href="reservation.html" data-i18n="nav.reservation">Réserver</a></li>
+                    <li><a href="suivi.html" data-i18n="nav.suivi">Suivi</a></li>
+                </ul>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="order-section">
+        <div class="container">
+            <h1 class="page-title" data-i18n="commande.titre">Commander en ligne</h1>
+            <div class="order-layout">
+
+                <!-- Menu -->
+                <div class="order-menu">
+                    <div class="menu-header">
+                        <h2 data-i18n="nav.menu">Notre Menu</h2>
+                        <div class="search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" data-i18n-placeholder="commande.recherche" placeholder="Rechercher un plat...">
+                        </div>
+                    </div>
+                    <div class="menu-filters">
+                        <button class="filter-btn active" data-category="tous" data-i18n="menu.tous">Tous</button>
+                        <button class="filter-btn" data-category="plats" data-i18n="menu.plats">Plats Principaux</button>
+                        <button class="filter-btn" data-category="accompagnements" data-i18n="menu.accompagnements">Accompagnements</button>
+                        <button class="filter-btn" data-category="boissons" data-i18n="menu.boissons">Boissons</button>
+                        <button class="filter-btn" data-category="desserts" data-i18n="menu.desserts">Desserts</button>
+                    </div>
+                    <div class="menu-items-grid" id="menuItemsGrid"></div>
+                </div>
+
+                <!-- Panier -->
+                <div class="cart-sidebar" id="cartSidebar">
+                    <div class="cart-header">
+                        <h3><i class="fas fa-shopping-bag"></i> <span data-i18n="commande.panier">Votre Panier</span></h3>
+                        <button class="btn-clear-cart" id="clearCart">
+                            <i class="fas fa-trash"></i> <span data-i18n="commande.vider">Vider</span>
+                        </button>
+                    </div>
+                    <div class="cart-items" id="cartItems">
+                        <div class="empty-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p data-i18n="commande.panier.vide">Votre panier est vide</p>
+                            <small data-i18n="commande.panier.vide.sous">Ajoutez des plats pour commencer</small>
+                        </div>
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span data-i18n="commande.sous.total">Sous-total</span>
+                            <span id="subtotal">0 FCFA</span>
+                        </div>
+                        <div class="summary-row">
+                            <span data-i18n="commande.livraison.frais">Frais de livraison</span>
+                            <span id="deliveryFee">0 FCFA</span>
+                        </div>
+                        <div class="summary-row promo-row">
+                            <input type="text" id="promoCode" data-i18n-placeholder="commande.promo" placeholder="Code promo">
+                            <button id="applyPromo" data-i18n="commande.appliquer">Appliquer</button>
+                        </div>
+                        <div class="summary-row discount-row" id="discountRow" style="display:none;">
+                            <span data-i18n="commande.reduction">Réduction</span>
+                            <span id="discount">-0 FCFA</span>
+                        </div>
+                        <div class="summary-row total-row">
+                            <span data-i18n="commande.total">Total</span>
+                            <span id="total">0 FCFA</span>
+                        </div>
+                    </div>
+                    <button class="btn-checkout" id="checkoutBtn" disabled>
+                        <i class="fas fa-credit-card"></i> <span data-i18n="commande.btn.passer">Passer la commande</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Checkout -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content checkout-modal">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-credit-card"></i> <span data-i18n="checkout.titre">Finaliser la commande</span></h2>
+
+            <div class="checkout-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label" data-i18n="checkout.etape.livraison">Livraison</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label" data-i18n="checkout.etape.paiement">Paiement</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label" data-i18n="checkout.etape.confirmation">Confirmation</div>
+                </div>
+            </div>
+
+            <form id="checkoutForm">
+                <!-- Étape 1 -->
+                <div class="checkout-step-content active" data-step-content="1">
+                    <h3 data-i18n="checkout.type.commande">Type de commande</h3>
+                    <div class="order-type-selector">
+                        <label class="order-type-option">
+                            <input type="radio" name="orderType" value="livraison" checked>
+                            <div class="option-content"><i class="fas fa-motorcycle"></i><span data-i18n="checkout.livraison">Livraison</span></div>
+                        </label>
+                        <label class="order-type-option">
+                            <input type="radio" name="orderType" value="emporter">
+                            <div class="option-content"><i class="fas fa-bag-shopping"></i><span data-i18n="checkout.emporter">À emporter</span></div>
+                        </label>
+                        <label class="order-type-option">
+                            <input type="radio" name="orderType" value="sur_place">
+                            <div class="option-content"><i class="fas fa-utensils"></i><span data-i18n="checkout.surplace">Sur place</span></div>
+                        </label>
+                    </div>
+                    <div id="deliveryInfo">
+                        <h3 data-i18n="checkout.info.livraison">Informations de livraison</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-i18n="checkout.nom.complet">Nom complet *</label>
+                                <input type="text" name="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="checkout.telephone">Téléphone *</label>
+                                <input type="tel" name="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="checkout.email">Email</label>
+                            <input type="email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="checkout.adresse">Adresse de livraison *</label>
+                            <textarea name="address" rows="3" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-i18n="checkout.ville">Ville *</label>
+                                <input type="text" name="city" value="Douala" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="checkout.quartier">Quartier *</label>
+                                <input type="text" name="neighborhood" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="checkout.instructions">Instructions spéciales</label>
+                            <textarea name="instructions" rows="2" data-i18n-placeholder="checkout.instructions.placeholder" placeholder="Ex: Sonnez à l'interphone..."></textarea>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-next-step">
+                        <span data-i18n="checkout.continuer">Continuer</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Étape 2 -->
+                <div class="checkout-step-content" data-step-content="2">
+                    <h3 data-i18n="checkout.mode.paiement">Mode de paiement</h3>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="mobile_money" checked>
+                            <div class="option-content"><i class="fas fa-mobile-alt"></i><div><strong data-i18n="checkout.mobile.money">Mobile Money</strong><small>MTN, Orange, Express Union</small></div></div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="especes">
+                            <div class="option-content"><i class="fas fa-money-bill-wave"></i><div><strong data-i18n="checkout.especes">Espèces</strong><small data-i18n="checkout.especes.sous">Paiement à la livraison</small></div></div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="carte">
+                            <div class="option-content"><i class="fas fa-credit-card"></i><div><strong data-i18n="checkout.carte">Carte bancaire</strong><small>Visa, Mastercard</small></div></div>
+                        </label>
+                    </div>
+                    <div id="mobileMoneyDetails" class="payment-details">
+                        <div class="form-group">
+                            <label data-i18n="checkout.operateur">Opérateur Mobile Money</label>
+                            <select name="mobileOperator">
+                                <option value="mtn">MTN Mobile Money</option>
+                                <option value="orange">Orange Money</option>
+                                <option value="express">Express Union</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="checkout.numero.tel">Numéro de téléphone</label>
+                            <input type="tel" name="mobileNumber" placeholder="6XXXXXXXX">
+                        </div>
+                    </div>
+                    <div id="cardDetails" class="payment-details" style="display:none;">
+                        <div class="form-group">
+                            <label data-i18n="checkout.num.carte">Numéro de carte</label>
+                            <input type="text" name="cardNumber" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-i18n="checkout.expiration">Date d'expiration</label>
+                                <input type="text" name="cardExpiry" placeholder="MM/AA">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" name="cardCvv" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkout-actions">
+                        <button type="button" class="btn-prev-step"><i class="fas fa-arrow-left"></i> <span data-i18n="checkout.retour">Retour</span></button>
+                        <button type="button" class="btn-next-step"><span data-i18n="checkout.continuer">Continuer</span> <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Étape 3 -->
+                <div class="checkout-step-content" data-step-content="3">
+                    <h3 data-i18n="checkout.recap">Récapitulatif de la commande</h3>
+                    <div class="order-summary">
+                        <div class="summary-section">
+                            <h4><i class="fas fa-shopping-bag"></i> <span data-i18n="checkout.articles">Articles</span></h4>
+                            <div id="orderItemsSummary"></div>
+                        </div>
+                        <div class="summary-section">
+                            <h4><i class="fas fa-map-marker-alt"></i> <span data-i18n="checkout.etape.livraison">Livraison</span></h4>
+                            <div id="deliverySummary"></div>
+                        </div>
+                        <div class="summary-section">
+                            <h4><i class="fas fa-credit-card"></i> <span data-i18n="checkout.etape.paiement">Paiement</span></h4>
+                            <div id="paymentSummary"></div>
+                        </div>
+                        <div class="summary-section total-section">
+                            <h4 data-i18n="checkout.total.payer">Total à payer</h4>
+                            <div class="total-amount" id="finalTotal">0 FCFA</div>
+                        </div>
+                    </div>
+                    <div class="terms-checkbox">
+                        <label><input type="checkbox" name="terms" required> <span data-i18n="checkout.conditions">J'accepte les conditions générales</span></label>
+                    </div>
+                    <div class="checkout-actions">
+                        <button type="button" class="btn-prev-step"><i class="fas fa-arrow-left"></i> <span data-i18n="checkout.retour">Retour</span></button>
+                        <button type="submit" class="btn-confirm-order"><i class="fas fa-check"></i> <span data-i18n="checkout.confirmer">Confirmer la commande</span></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Succès -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h2 data-i18n="confirmation.titre">Commande confirmée !</h2>
+            <p><span data-i18n="confirmation.sous" style="display:none;"></span> <strong id="orderNumber"></strong></p>
+            <div class="success-details">
+                <p data-i18n="confirmation.temps">Temps de préparation estimé: 30-45 minutes</p>
+                <p data-i18n="confirmation.sms">Vous recevrez une notification SMS dès que votre commande sera prête.</p>
+            </div>
+            <div class="success-actions">
+                <a href="suivi.html" class="btn-primary" data-i18n="confirmation.suivre">Suivre ma commande</a>
+                <a href="commande.html" class="btn-secondary" data-i18n="confirmation.nouvelle">Nouvelle commande</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="traductions.js"></script>
+    <script src="commande.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEF IVANA - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="admin-logo"><h2>CHEF IVANA</h2><p data-i18n="nav.admin">Administration</p></div>
+            <nav class="admin-nav">
+                <a href="#dashboard" class="nav-item active" data-tab="dashboard"><i class="fas fa-chart-line"></i> <span data-i18n="admin.tableau">Tableau de bord</span></a>
+                <a href="#commandes" class="nav-item" data-tab="commandes"><i class="fas fa-shopping-bag"></i> <span data-i18n="admin.commandes">Commandes</span></a>
+                <a href="#reservations" class="nav-item" data-tab="reservations"><i class="fas fa-calendar"></i> <span data-i18n="admin.reservations">Réservations</span></a>
+                <a href="#menu" class="nav-item" data-tab="menu"><i class="fas fa-utensils"></i> <span data-i18n="admin.menu">Gestion du menu</span></a>
+                <a href="#clients" class="nav-item" data-tab="clients"><i class="fas fa-users"></i> <span data-i18n="admin.clients">Clients</span></a>
+                <a href="#statistiques" class="nav-item" data-tab="statistiques"><i class="fas fa-chart-pie"></i> <span data-i18n="admin.statistiques">Statistiques</span></a>
+                <a href="#parametres" class="nav-item" data-tab="parametres"><i class="fas fa-cog"></i> <span data-i18n="admin.parametres">Paramètres</span></a>
+            </nav>
+            <a href="index.html" class="btn-logout"><i class="fas fa-sign-out-alt"></i> <span data-i18n="admin.deconnexion">Déconnexion</span></a>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-tab active" id="dashboard">
+                <h1 data-i18n="admin.tableau">Tableau de bord</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#10b981;"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-info"><h3 data-i18n="admin.revenus">Revenus du jour</h3><p class="stat-value">125,000 FCFA</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#3b82f6;"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="stat-info"><h3 data-i18n="admin.commandes">Commandes</h3><p class="stat-value">24</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#f59e0b;"><i class="fas fa-users"></i></div>
+                        <div class="stat-info"><h3 data-i18n="admin.nouveaux.clients">Nouveaux clients</h3><p class="stat-value">8</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#ef4444;"><i class="fas fa-star"></i></div>
+                        <div class="stat-info"><h3 data-i18n="admin.note.moyenne">Note moyenne</h3><p class="stat-value">4.8/5</p></div>
+                    </div>
+                </div>
+                <div class="recent-orders">
+                    <h2 data-i18n="admin.commandes.recentes">Commandes récentes</h2>
+                    <table class="admin-table">
+                        <thead><tr><th>N°</th><th>Client</th><th>Montant</th><th>Statut</th><th>Actions</th></tr></thead>
+                        <tbody id="recentOrdersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="admin-tab" id="commandes"><h1 data-i18n="admin.commandes">Commandes</h1><table class="admin-table"><thead><tr><th>N°</th><th>Date</th><th>Client</th><th>Total</th><th>Statut</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+            <div class="admin-tab" id="reservations"><h1 data-i18n="admin.reservations">Réservations</h1><table class="admin-table"><thead><tr><th>N°</th><th>Date</th><th>Client</th><th>Personnes</th><th>Statut</th></tr></thead><tbody id="reservationsTable"></tbody></table></div>
+            <div class="admin-tab" id="menu"><h1 data-i18n="admin.menu">Gestion du menu</h1><button class="btn-add"><i class="fas fa-plus"></i> <span data-i18n="admin.ajouter.plat">Ajouter un plat</span></button><div class="menu-grid" id="menuManagement"></div></div>
+            <div class="admin-tab" id="clients"><h1 data-i18n="admin.liste.clients">Liste des clients</h1><table class="admin-table"><thead><tr><th>Nom</th><th>Email</th><th>Téléphone</th><th>Commandes</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+            <div class="admin-tab" id="statistiques"><h1 data-i18n="admin.statistiques">Statistiques</h1><div class="charts-grid"><div class="chart-card"><h3 data-i18n="admin.ventes.jour">Ventes par jour</h3></div><div class="chart-card"><h3 data-i18n="admin.plats.vendus">Plats les plus vendus</h3></div></div></div>
+            <div class="admin-tab" id="parametres"><h1 data-i18n="admin.parametres">Paramètres</h1><div class="settings-section"><h3 data-i18n="admin.horaires.ouverture">Horaires d'ouverture</h3></div></div>
+        </main>
+    </div>
+
+    <script src="traductions.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

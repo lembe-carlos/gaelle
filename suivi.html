@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi de commande - CHEF IVANA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="suivi.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html"><h1>CHEF IVANA</h1></a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="commande.html">Commander</a></li>
+                    <li><a href="reservation.html">Réserver</a></li>
+                    <li><a href="suivi.html" class="active">Suivi</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="tracking-section">
+        <div class="container">
+            <h1 class="page-title">Suivi de commande</h1>
+            
+            <div class="tracking-search">
+                <input type="text" id="orderNumber" placeholder="Entrez votre numéro de commande (ex: CMD-xxxxx)">
+                <button onclick="trackOrder()" class="btn-primary">Suivre</button>
+            </div>
+
+            <div id="trackingResult" class="tracking-result" style="display:none;">
+                <div class="order-status">
+                    <div class="status-step active" data-status="confirmee">
+                        <div class="step-icon"><i class="fas fa-check"></i></div>
+                        <div class="step-label">Confirmée</div>
+                    </div>
+                    <div class="status-line"></div>
+                    <div class="status-step" data-status="preparation">
+                        <div class="step-icon"><i class="fas fa-utensils"></i></div>
+                        <div class="step-label">En préparation</div>
+                    </div>
+                    <div class="status-line"></div>
+                    <div class="status-step" data-status="prete">
+                        <div class="step-icon"><i class="fas fa-box"></i></div>
+                        <div class="step-label">Prête</div>
+                    </div>
+                    <div class="status-line"></div>
+                    <div class="status-step" data-status="livree">
+                        <div class="step-icon"><i class="fas fa-motorcycle"></i></div>
+                        <div class="step-label">Livrée</div>
+                    </div>
+                </div>
+
+                <div id="orderDetails" class="order-details"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="suivi.js"></script>
+</body>
+</html>
